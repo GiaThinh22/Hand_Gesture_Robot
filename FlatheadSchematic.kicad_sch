@@ -1,0 +1,2978 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "ef0e8aa6-a1ca-417b-8cdc-b6998ad83e64")
+	(paper "A3")
+	(title_block
+		(title "4WD Robot Chassis Wiring")
+		(comment 1 "ESP32-S3 + 2x TB6612FNG + 4x JGB37-520")
+	)
+	(lib_symbols
+		(symbol "Local:Conn_2_Right"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 1.016)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "J"
+				(at 0 6.35 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "Conn_2_Right"
+				(at 0 -6.35 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "Conn_2_Right_0_1"
+				(rectangle
+					(start -2.54 3.81)
+					(end 2.54 -3.81)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "Conn_2_Right_1_1"
+				(pin passive line
+					(at 7.62 1.27 180)
+					(length 5.08)
+					(name "+"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 7.62 -1.27 180)
+					(length 5.08)
+					(name "-"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Local:FireBeetle2_ESP32-S3"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 1.016)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "U"
+				(at 0 20.32 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "FireBeetle2_ESP32-S3"
+				(at 0 -20.32 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "FireBeetle2_ESP32-S3_0_1"
+				(rectangle
+					(start -12.7 17.78)
+					(end 12.7 -17.78)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "FireBeetle2_ESP32-S3_1_1"
+				(pin power_out line
+					(at -17.78 12.7 0)
+					(length 5.08)
+					(name "3V3"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -17.78 10.16 0)
+					(length 5.08)
+					(name "GND"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at -17.78 7.62 0)
+					(length 5.08)
+					(name "IO1"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at -17.78 5.08 0)
+					(length 5.08)
+					(name "IO2"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at -17.78 2.54 0)
+					(length 5.08)
+					(name "IO13"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at -17.78 0 0)
+					(length 5.08)
+					(name "IO14"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at -17.78 -2.54 0)
+					(length 5.08)
+					(name "IO21"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at -17.78 -5.08 0)
+					(length 5.08)
+					(name "IO47"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "8"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at -17.78 -7.62 0)
+					(length 5.08)
+					(name "IO38"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "9"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at -17.78 -10.16 0)
+					(length 5.08)
+					(name "IO43"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "10"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -17.78 -12.7 0)
+					(length 5.08)
+					(name "VBUS"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "11"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 17.78 15.24 180)
+					(length 5.08)
+					(name "IO4"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "20"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 17.78 12.7 180)
+					(length 5.08)
+					(name "IO5"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "21"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 17.78 10.16 180)
+					(length 5.08)
+					(name "IO6"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "22"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 17.78 7.62 180)
+					(length 5.08)
+					(name "IO7"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "23"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 17.78 5.08 180)
+					(length 5.08)
+					(name "IO15"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "24"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 17.78 2.54 180)
+					(length 5.08)
+					(name "IO16"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "25"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 17.78 0 180)
+					(length 5.08)
+					(name "IO12"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "26"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 17.78 -2.54 180)
+					(length 5.08)
+					(name "IO17"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "27"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 17.78 -5.08 180)
+					(length 5.08)
+					(name "IO18"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "28"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 17.78 -7.62 180)
+					(length 5.08)
+					(name "IO8"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "29"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 17.78 -10.16 180)
+					(length 5.08)
+					(name "IO9"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "30"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 17.78 -12.7 180)
+					(length 5.08)
+					(name "IO10"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "31"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 17.78 -15.24 180)
+					(length 5.08)
+					(name "IO11"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "32"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Local:JGB37-520_Motor_Encoder"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 1.016)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "M"
+				(at 0 11.43 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "JGB37-520_Motor_Encoder"
+				(at 0 -11.43 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "JGB37-520_Motor_Encoder_0_1"
+				(rectangle
+					(start -6.35 8.89)
+					(end 6.35 -8.89)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "JGB37-520_Motor_Encoder_1_1"
+				(pin passive line
+					(at -11.43 6.35 0)
+					(length 5.08)
+					(name "M1"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -11.43 3.81 0)
+					(length 5.08)
+					(name "M2"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at -11.43 1.27 0)
+					(length 5.08)
+					(name "VCC"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -11.43 -1.27 0)
+					(length 5.08)
+					(name "GND"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at -11.43 -3.81 0)
+					(length 5.08)
+					(name "C1"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at -11.43 -6.35 0)
+					(length 5.08)
+					(name "C2"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Local:TB6612FNG"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 1.016)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "U"
+				(at 0 16.51 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "TB6612FNG"
+				(at 0 -16.51 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "TB6612FNG_0_1"
+				(rectangle
+					(start -10.16 13.97)
+					(end 10.16 -13.97)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "TB6612FNG_1_1"
+				(pin input line
+					(at -15.24 11.43 0)
+					(length 5.08)
+					(name "PWMA"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -15.24 8.89 0)
+					(length 5.08)
+					(name "AIN1"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -15.24 6.35 0)
+					(length 5.08)
+					(name "AIN2"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -15.24 3.81 0)
+					(length 5.08)
+					(name "PWMB"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -15.24 1.27 0)
+					(length 5.08)
+					(name "BIN1"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -15.24 -1.27 0)
+					(length 5.08)
+					(name "BIN2"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -15.24 -3.81 0)
+					(length 5.08)
+					(name "STBY"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at -15.24 -6.35 0)
+					(length 5.08)
+					(name "VCC"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "8"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -15.24 -8.89 0)
+					(length 5.08)
+					(name "VM"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "9"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -15.24 -11.43 0)
+					(length 5.08)
+					(name "GND_L"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "10"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 15.24 8.89 180)
+					(length 5.08)
+					(name "AO1"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "20"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 15.24 6.35 180)
+					(length 5.08)
+					(name "AO2"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "21"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 15.24 1.27 180)
+					(length 5.08)
+					(name "BO1"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "22"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 15.24 -1.27 180)
+					(length 5.08)
+					(name "BO2"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "23"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 15.24 -11.43 180)
+					(length 5.08)
+					(name "GND_R"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "24"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+	)
+	(text "STBY of both drivers shares GPIO12. VM of both drivers is fed from battery + via switch and fuse."
+		(exclude_from_sim no)
+		(at 17.018 270.002 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left bottom)
+		)
+		(uuid "4db61f26-e9bf-419c-8ca9-cacf2ee7405d")
+	)
+	(text "Battery - joins GND on the GND (right column) pin of one driver; both GND columns are the same net."
+		(exclude_from_sim no)
+		(at 17.018 263.652 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left bottom)
+		)
+		(uuid "5a5eef7d-07b8-4ee4-b057-f1b8aa6eb773")
+	)
+	(text "Notes: ESP32 3V3 pin feeds the 3V3 rail (driver VCC + all 4 motor encoders)."
+		(exclude_from_sim no)
+		(at 17.018 257.302 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left bottom)
+		)
+		(uuid "a4619bd9-2ec1-41e4-821b-9f3a7c1efb34")
+	)
+	(text "FL/FR = driver 1 (A/B). RL/RR = driver 2 (A/B)."
+		(exclude_from_sim no)
+		(at 17.018 276.352 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left bottom)
+		)
+		(uuid "f5c7ebbf-2749-41a9-8a06-63d33d2d3115")
+	)
+	(bus_entry
+		(at 87.63 -27.94)
+		(size 2.54 2.54)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f5f7179e-69a4-4dad-a24b-2e3c8b4f87da")
+	)
+	(label "D1_AIN1"
+		(at 187.96 60.96 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "00453167-2d76-4c6f-ac7d-bf9778ccdf75")
+	)
+	(label "ENC_FR_C2"
+		(at 78.74 97.79 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "03002ee9-15e0-4532-a2d0-b56c3a37f8fb")
+	)
+	(label "ENC_FR_C1"
+		(at 306.07 92.71 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "06c650ea-66b6-44c9-af0e-9cc7ae4ae7e6")
+	)
+	(label "ENC_FL_C2"
+		(at 78.74 92.71 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "0b92c12c-872e-46df-acc4-8bda217885df")
+	)
+	(label "GND"
+		(at 187.96 182.88 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "0d16d207-681e-442a-a2c6-b9089bbd0115")
+	)
+	(label "VBUS_5V"
+		(at 78.74 110.49 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "0e6044e8-bc95-488f-bd4b-89ee6f116b09")
+	)
+	(label "D1_PWMA"
+		(at 114.3 82.55 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "10cc46ac-31c8-425e-8f76-7f82c9598607")
+	)
+	(label "D1_BIN1"
+		(at 114.3 92.71 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "218adc58-ecf3-460a-ab9d-cfe5fb035c5a")
+	)
+	(label "D1_PWMB"
+		(at 187.96 66.04 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "258bfca5-e768-47cf-8fea-0045ab9a3927")
+	)
+	(label "D2_AIN1"
+		(at 187.96 162.56 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "27cc6ce7-7000-4e6c-95bd-312a4afda83a")
+	)
+	(label "ENC_RL_C2"
+		(at 78.74 102.87 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "2800defc-fb7a-4463-af87-7490e45c0d0c")
+	)
+	(label "ENC_RR_C2"
+		(at 78.74 107.95 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "2acf5fac-a8e4-4f3a-bb1f-0034b0b6190b")
+	)
+	(label "ENC_FL_C1"
+		(at 306.07 41.91 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "32754a80-242b-48d4-959e-2bcc0d098fd1")
+	)
+	(label "ENC_RL_C2"
+		(at 306.07 158.75 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "33c7be96-72c4-4089-b563-1028bb3a4973")
+	)
+	(label "D2_PWMB"
+		(at 187.96 167.64 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "35630149-f058-49a2-85de-60ea13e492a6")
+	)
+	(label "D1_AIN1"
+		(at 114.3 85.09 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "374c5ffa-3133-4311-bbb4-0e66167ab25f")
+	)
+	(label "GND"
+		(at 78.74 87.63 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "393048d6-6621-4d5f-8214-a3e5338e4be5")
+	)
+	(label "VM"
+		(at 187.96 78.74 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "3f0b2d37-a406-46c2-8bdf-6f82f7895894")
+	)
+	(label "GND"
+		(at 306.07 153.67 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "461e13bc-8e13-4b74-83c4-6c2ed267ea88")
+	)
+	(label "3V3"
+		(at 187.96 177.8 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "46370d1a-764f-46c7-86ea-c105ad692849")
+	)
+	(label "RR_M2"
+		(at 218.44 172.72 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "47e9be26-cec1-4676-9902-465b48b60960")
+	)
+	(label "GND"
+		(at 306.07 204.47 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "4b464616-36e7-49c0-8968-7ded6e9816d4")
+	)
+	(label "GND"
+		(at 218.44 81.28 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "4e37509a-0b38-49f9-8559-0abfa603e75f")
+	)
+	(label "FL_M1"
+		(at 306.07 31.75 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "5241b3c0-4f71-42eb-a239-52e3be9045ba")
+	)
+	(label "D1_PWMA"
+		(at 187.96 58.42 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "5bebd2fc-a55b-4e57-9b8c-dc45d9d838d4")
+	)
+	(label "STBY"
+		(at 114.3 97.79 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "5c336557-b9c3-4bec-8a60-c0ce46009c5a")
+	)
+	(label "D1_AIN2"
+		(at 187.96 63.5 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "5d83b1ec-c0ab-4b51-aa6e-dc95e22ff2f3")
+	)
+	(label "D2_AIN2"
+		(at 114.3 105.41 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "637ba302-d21c-4305-ac7f-2c5b55842795")
+	)
+	(label "D2_BIN2"
+		(at 114.3 113.03 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "668116d9-7690-4980-bdf8-bce7c809d15e")
+	)
+	(label "GND"
+		(at 187.96 81.28 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "69c10a4c-7565-43ee-bec9-a8f0941ad477")
+	)
+	(label "FR_M1"
+		(at 218.44 68.58 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "6ceb43ba-4d79-4ba4-9498-fddf5d59a0d6")
+	)
+	(label "D2_BIN1"
+		(at 114.3 110.49 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "7644d643-fec9-44f0-8940-7f1d301f233f")
+	)
+	(label "RR_M1"
+		(at 218.44 170.18 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "76a3b847-3916-4030-852c-1bc8a5446c7d")
+	)
+	(label "3V3"
+		(at 187.96 76.2 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "7772f3b9-8140-41ba-88b4-a3a0ac5aafbe")
+	)
+	(label "GND"
+		(at 96.52 151.13 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "7afcc89d-cb06-4867-9d9f-27f9bfe0ab57")
+	)
+	(label "FL_M2"
+		(at 306.07 34.29 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "7c0a3e95-136d-4600-9997-af37ce8fa3d2")
+	)
+	(label "FL_M1"
+		(at 218.44 60.96 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "7e031769-379d-42db-a9d9-604653c333b7")
+	)
+	(label "VM"
+		(at 96.52 148.59 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "801bd0a6-7355-4ca3-a2f1-9124f7fda1f2")
+	)
+	(label "STBY"
+		(at 187.96 175.26 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "80a46850-5838-44ec-9f93-5a2ae35495b6")
+	)
+	(label "D2_AIN1"
+		(at 114.3 102.87 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "8160373c-e352-42cf-8118-bfd953c60a30")
+	)
+	(label "D1_AIN2"
+		(at 114.3 87.63 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "8498371d-f3fb-4d98-ba44-cc33c5d415a1")
+	)
+	(label "ENC_FL_C1"
+		(at 78.74 90.17 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "861e3008-16ed-4614-a64f-90314f373d7a")
+	)
+	(label "RL_M2"
+		(at 306.07 148.59 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "8d49ccb5-8ae3-477e-8cd3-97cb5ef0ef31")
+	)
+	(label "3V3"
+		(at 78.74 85.09 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "945312b7-f8b6-4205-8f07-3a809a02ea8d")
+	)
+	(label "D1_BIN2"
+		(at 187.96 71.12 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "98f6ef4c-a910-45f9-87b2-8ec4509b3469")
+	)
+	(label "3V3"
+		(at 306.07 36.83 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "9d3992ef-9e57-447d-9f57-b2f8bfbd655e")
+	)
+	(label "D2_BIN2"
+		(at 187.96 172.72 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "a0a892b5-6013-4b84-a2c9-18216bc35a9d")
+	)
+	(label "FR_M2"
+		(at 218.44 71.12 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "a1aeefc8-f71d-4953-8ca0-128d91458c87")
+	)
+	(label "RL_M2"
+		(at 218.44 165.1 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "a374a827-3ece-4814-905f-ac1d909b1c5b")
+	)
+	(label "GND"
+		(at 306.07 90.17 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "aca6e360-df8a-4df9-bb4e-a57d85f14936")
+	)
+	(label "D2_PWMA"
+		(at 114.3 100.33 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "aec7f4e6-88c0-487c-b1b1-5c9621e06488")
+	)
+	(label "3V3"
+		(at 306.07 87.63 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "aee7ae1d-5710-43c5-8e63-7654fb7b38c2")
+	)
+	(label "D1_PWMB"
+		(at 114.3 90.17 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "b0bdc3ef-7e4c-494e-b91b-68c49bda74a3")
+	)
+	(label "GND"
+		(at 306.07 39.37 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "b2847378-db01-4488-b9cb-e9f2a0216c11")
+	)
+	(label "ENC_FR_C2"
+		(at 306.07 95.25 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "b66a818e-1253-490f-a2a2-424fc61f2af8")
+	)
+	(label "D2_PWMB"
+		(at 114.3 107.95 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "b6c1e175-b018-4c12-9e2e-3fdc031f103f")
+	)
+	(label "VBUS_5V"
+		(at 127 148.59 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "b7f60a44-7830-497f-8e28-19b105612fe2")
+	)
+	(label "D1_BIN1"
+		(at 187.96 68.58 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "b80fabb9-832f-46bd-b5a0-e66e71520e4a")
+	)
+	(label "ENC_RR_C1"
+		(at 306.07 207.01 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "bba018c1-d5e3-4697-85e9-dc5d5f1fb9c6")
+	)
+	(label "D2_AIN2"
+		(at 187.96 165.1 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "bd73435b-c5f4-43f5-ac90-38d8e4a869ce")
+	)
+	(label "ENC_FR_C1"
+		(at 78.74 95.25 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "c17406f1-7128-4082-8bb4-51d518b716ec")
+	)
+	(label "D2_PWMA"
+		(at 187.96 160.02 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "c1a98333-9317-4e07-9a45-4aa9fb79d832")
+	)
+	(label "ENC_RR_C2"
+		(at 306.07 209.55 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "c4bae7f5-a94c-4ce8-bd71-3b33eb3b7a0a")
+	)
+	(label "ENC_RL_C1"
+		(at 306.07 156.21 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "c572273a-a25d-47e7-b9da-5b2a9e8429e6")
+	)
+	(label "3V3"
+		(at 306.07 201.93 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "cfa64a15-1d8f-4021-846f-fd93aa241299")
+	)
+	(label "D2_BIN1"
+		(at 187.96 170.18 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "d437d23f-2d8e-4814-b698-82b9aa32a12f")
+	)
+	(label "FL_M2"
+		(at 218.44 63.5 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "d4f5f4bc-fbcd-48e8-afdf-72bfae96e46f")
+	)
+	(label "ENC_RL_C1"
+		(at 78.74 100.33 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "d5240b5f-5c5e-4d05-ada1-5d415a2407f4")
+	)
+	(label "FR_M1"
+		(at 306.07 82.55 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "d55ba51c-e4d8-4186-841d-718ee654bb65")
+	)
+	(label "FR_M2"
+		(at 306.07 85.09 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "d65b7bbc-867a-4980-9017-06d8da99bc34")
+	)
+	(label "ENC_RR_C1"
+		(at 78.74 105.41 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "d8a7ec98-452d-426a-8380-097a7dc9d239")
+	)
+	(label "RL_M1"
+		(at 218.44 162.56 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "e69ae67a-08f6-4e57-b3b1-c19ab81971a0")
+	)
+	(label "ENC_FL_C2"
+		(at 306.07 44.45 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "eb0daeee-5a86-47ac-8e4c-e0c02192c84a")
+	)
+	(label "VM"
+		(at 187.96 180.34 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "ebd392b9-611d-41de-bbb6-571c0cef8cb0")
+	)
+	(label "RL_M1"
+		(at 306.07 146.05 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "ec860a5d-ce17-4c50-b5fa-b58cf3f6bcf2")
+	)
+	(label "RR_M2"
+		(at 306.07 199.39 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "ed892c29-2c65-4298-a7f9-9e8cdaf89b7b")
+	)
+	(label "3V3"
+		(at 306.07 151.13 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "edb96c66-5172-41fe-9e72-7b1010e82b0e")
+	)
+	(label "RR_M1"
+		(at 306.07 196.85 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "ee4d40e0-f241-40c7-a011-51acc6d0cf4e")
+	)
+	(label "STBY"
+		(at 187.96 73.66 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "eeef2751-e5eb-41af-8f6a-c7d117eb97c5")
+	)
+	(label "GND"
+		(at 127 151.13 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "f14e100b-2577-4d45-a5e4-3296b88fb53b")
+	)
+	(label "GND"
+		(at 218.44 182.88 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "fa01e8d3-bf9d-4cca-9649-0124255ee59c")
+	)
+	(label "D1_BIN2"
+		(at 114.3 95.25 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "ffc9e6cf-962d-4325-b2aa-87942e5ff825")
+	)
+	(symbol
+		(lib_id "Local:Conn_2_Right")
+		(at 119.38 149.86 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "0ad25fe2-a19f-4582-85af-85a4fbb03058")
+		(property "Reference" "J2"
+			(at 121.412 139.7 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "Power bank to ESP32 USB"
+			(at 121.412 142.24 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 119.38 149.86 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 119.38 149.86 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 119.38 149.86 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "22d7fe65-231a-4c0c-8c94-5d04af46f7a8")
+		)
+		(pin "2"
+			(uuid "c719b4fe-a8b0-433f-ba75-3adad719f2cd")
+		)
+		(instances
+			(project "RobotChassis"
+				(path "/ef0e8aa6-a1ca-417b-8cdc-b6998ad83e64"
+					(reference "J2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Local:JGB37-520_Motor_Encoder")
+		(at 317.5 38.1 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "0d552102-dee5-4799-b3e6-c9f65f789bb9")
+		(property "Reference" "M1"
+			(at 323.85 24.13 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "JGB37-520 FL"
+			(at 323.85 26.67 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 317.5 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 317.5 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 317.5 38.1 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "5cb50845-f255-4a76-95b9-1e1a235644e1")
+		)
+		(pin "2"
+			(uuid "600e007c-4f06-4b60-ae40-3055b9ca0e8e")
+		)
+		(pin "3"
+			(uuid "a2327259-f797-4910-a0ff-e4e5b9db45c6")
+		)
+		(pin "4"
+			(uuid "2c1f773f-e72e-4e90-86d5-474a76f0be0c")
+		)
+		(pin "5"
+			(uuid "e4d92f08-1fe3-4250-8be4-33639bb1ef33")
+		)
+		(pin "6"
+			(uuid "0e1dacc8-130a-41f0-a942-9aa082ce5069")
+		)
+		(instances
+			(project "RobotChassis"
+				(path "/ef0e8aa6-a1ca-417b-8cdc-b6998ad83e64"
+					(reference "M1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Local:TB6612FNG")
+		(at 203.2 171.45 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "2b55d943-c966-4201-b1d2-9c34d34502c2")
+		(property "Reference" "D2"
+			(at 213.36 151.892 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "TB6612FNG dual driver"
+			(at 213.36 154.432 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 203.2 171.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 203.2 171.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 203.2 171.45 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "dfdd7444-4d74-4755-8cbc-b213702bda3b")
+		)
+		(pin "2"
+			(uuid "80e6b097-278a-4d33-8fc7-66454bbdb4fc")
+		)
+		(pin "3"
+			(uuid "840ee8fe-d9cb-4bcc-a901-ac516eb0b598")
+		)
+		(pin "4"
+			(uuid "07d584c4-2dcc-42c2-9e1f-3d1fdba595b8")
+		)
+		(pin "5"
+			(uuid "221313d4-1f6f-4e6a-9e04-10c64b821c63")
+		)
+		(pin "6"
+			(uuid "640a77fb-21b4-4950-aa1b-3345a58d3633")
+		)
+		(pin "7"
+			(uuid "49b22920-48c9-4b98-98bd-95ae1e5da010")
+		)
+		(pin "8"
+			(uuid "3ab1a6fa-e708-4bb7-8e24-9c236050dee3")
+		)
+		(pin "9"
+			(uuid "904cc1aa-7bff-4045-8537-ac956829dadf")
+		)
+		(pin "10"
+			(uuid "4ce2d678-ab80-4f11-bbe4-8a773e2a3a43")
+		)
+		(pin "20"
+			(uuid "2b04b677-2ac5-4b62-9fdf-50203bf93499")
+		)
+		(pin "21"
+			(uuid "5b9ef735-d6fb-49ed-8c86-946a656562df")
+		)
+		(pin "22"
+			(uuid "e948caec-cb0a-4fc1-a7ec-051a0c7476fc")
+		)
+		(pin "23"
+			(uuid "c8031edd-7dcd-4b15-aed5-2b1947d1a833")
+		)
+		(pin "24"
+			(uuid "bcf7aa3b-47b5-4473-b103-7e9b35e32c0a")
+		)
+		(instances
+			(project "RobotChassis"
+				(path "/ef0e8aa6-a1ca-417b-8cdc-b6998ad83e64"
+					(reference "D2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Local:JGB37-520_Motor_Encoder")
+		(at 317.5 203.2 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "3f281e5f-feb1-444a-adf0-16051d9373ba")
+		(property "Reference" "M4"
+			(at 323.85 189.23 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "JGB37-520 RR"
+			(at 323.85 191.77 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 317.5 203.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 317.5 203.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 317.5 203.2 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "51b8285f-4207-462a-89b4-4afd8456c142")
+		)
+		(pin "2"
+			(uuid "6bc248fc-5959-4947-8f42-f9767e3e048a")
+		)
+		(pin "3"
+			(uuid "194cf12a-e209-4329-80c1-d3d18154e722")
+		)
+		(pin "4"
+			(uuid "ebd8db82-b3eb-4d25-9077-d13a0f7ed362")
+		)
+		(pin "5"
+			(uuid "1a3b0a60-9dec-4a31-afd6-d21aff053b0d")
+		)
+		(pin "6"
+			(uuid "b06e2cd2-ba9f-473a-be34-b7db9397a59a")
+		)
+		(instances
+			(project "RobotChassis"
+				(path "/ef0e8aa6-a1ca-417b-8cdc-b6998ad83e64"
+					(reference "M4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Local:JGB37-520_Motor_Encoder")
+		(at 317.5 88.9 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "4ad56ac2-ff84-4487-a4d8-d06856d712e5")
+		(property "Reference" "M2"
+			(at 323.85 74.93 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "JGB37-520 FR"
+			(at 323.85 77.47 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 317.5 88.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 317.5 88.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 317.5 88.9 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "b2d5c4b2-0c08-48be-8193-c34a6fee95d8")
+		)
+		(pin "2"
+			(uuid "a5a1703e-d7cb-4773-ae9a-3a8f859aa34a")
+		)
+		(pin "3"
+			(uuid "9631644d-7259-4dec-9f4b-f9aa4b2dae4d")
+		)
+		(pin "4"
+			(uuid "c3900f36-b853-4303-b1e2-b0bbbecbb7de")
+		)
+		(pin "5"
+			(uuid "2cb39bf9-6f53-46a3-b25a-0b0cdf0890b6")
+		)
+		(pin "6"
+			(uuid "3671e869-45c4-409d-b56b-b00137e010fb")
+		)
+		(instances
+			(project "RobotChassis"
+				(path "/ef0e8aa6-a1ca-417b-8cdc-b6998ad83e64"
+					(reference "M2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Local:Conn_2_Right")
+		(at 88.9 149.86 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "61f2b924-33a1-4738-b91a-be1b77aad2f0")
+		(property "Reference" "J1"
+			(at 91.694 139.7 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "12V battery pack"
+			(at 91.694 142.24 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 88.9 149.86 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 88.9 149.86 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 88.9 149.86 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "8dd17fbb-4cf6-4e9e-9398-93315dc32ec6")
+		)
+		(pin "2"
+			(uuid "16e91027-2be4-457e-96f4-d0873d7f0513")
+		)
+		(instances
+			(project "RobotChassis"
+				(path "/ef0e8aa6-a1ca-417b-8cdc-b6998ad83e64"
+					(reference "J1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Local:TB6612FNG")
+		(at 203.2 69.85 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "d765bf71-e9ec-4964-a459-d9b955ee6a4c")
+		(property "Reference" "D1"
+			(at 213.36 50.038 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "TB6612FNG dual driver"
+			(at 213.36 52.578 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 203.2 69.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 203.2 69.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 203.2 69.85 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "7d8885b8-3d6d-4514-ab26-24027f27cbb5")
+		)
+		(pin "2"
+			(uuid "85024180-6772-48f9-a57e-62f0755b4e24")
+		)
+		(pin "3"
+			(uuid "e09651b0-3356-45fa-bc5b-17f116984ce5")
+		)
+		(pin "4"
+			(uuid "43c4a2a8-7906-413b-a44d-279a7353d995")
+		)
+		(pin "5"
+			(uuid "7a1c0bb0-4dac-478d-badd-6928b506ea5c")
+		)
+		(pin "6"
+			(uuid "e9e943bf-c341-4bc1-b550-8f236d73278d")
+		)
+		(pin "7"
+			(uuid "cb732e3e-2243-45a3-b7f7-0f28eef02b8f")
+		)
+		(pin "8"
+			(uuid "58cfbd60-1269-4128-87c1-32d2acd4cebf")
+		)
+		(pin "9"
+			(uuid "4196e1d4-7d0e-4fe0-b408-4e9509375b3f")
+		)
+		(pin "10"
+			(uuid "934ddc3b-413d-464d-bead-c16edf5f2915")
+		)
+		(pin "20"
+			(uuid "a3d0fe6a-4752-4a81-b5c4-a02243227f26")
+		)
+		(pin "21"
+			(uuid "7ad5be86-6d96-417d-a99f-0520f3a16add")
+		)
+		(pin "22"
+			(uuid "ae337729-61e0-427b-8b5d-2a3cc001b9bb")
+		)
+		(pin "23"
+			(uuid "4af5600f-cc9c-4b93-945d-b2135eb977c8")
+		)
+		(pin "24"
+			(uuid "ad42b61d-697c-4013-a91f-2f552e848936")
+		)
+		(instances
+			(project "RobotChassis"
+				(path "/ef0e8aa6-a1ca-417b-8cdc-b6998ad83e64"
+					(reference "D1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Local:FireBeetle2_ESP32-S3")
+		(at 96.52 97.79 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "e452c5ca-904c-4308-820d-1191a51f5e5f")
+		(property "Reference" "U1"
+			(at 103.886 75.438 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "FireBeetle 2 ESP32-S3 v1.2"
+			(at 103.886 77.978 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 96.52 97.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 96.52 97.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 96.52 97.79 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "2d64c4d9-7fda-4cf1-8c1a-72276c4c05b7")
+		)
+		(pin "2"
+			(uuid "2a0a4e9d-644f-48a6-aaf5-f3cd2b7bada1")
+		)
+		(pin "3"
+			(uuid "36556b30-b6b1-49c2-b77e-0c1e96d71b1d")
+		)
+		(pin "4"
+			(uuid "dae5eed1-cdaa-4048-aa98-c58c65e04d23")
+		)
+		(pin "5"
+			(uuid "5c9323e5-8ac0-49b8-8a4f-f2bcca5eff3a")
+		)
+		(pin "6"
+			(uuid "55c6f32e-9f06-4dd9-bca8-e2d8be4c428f")
+		)
+		(pin "7"
+			(uuid "0846c6d0-9673-4669-833a-8657ca716b70")
+		)
+		(pin "8"
+			(uuid "1aee4615-76db-4272-ab70-9b706e5d4e26")
+		)
+		(pin "9"
+			(uuid "443923db-d1e4-420e-8d0b-53de87c3525b")
+		)
+		(pin "10"
+			(uuid "65e74e23-492f-451f-bf6b-d2efdc7416e7")
+		)
+		(pin "11"
+			(uuid "6d604f83-acf4-4d1b-82c1-ac6620c73aab")
+		)
+		(pin "20"
+			(uuid "99f08db2-6da6-4776-b23c-39799db4c96c")
+		)
+		(pin "21"
+			(uuid "fa80a65d-2920-4bf1-ad54-95b8ff617666")
+		)
+		(pin "22"
+			(uuid "45bf4ff6-ef79-4168-ac5a-75387cac1a81")
+		)
+		(pin "23"
+			(uuid "bf25f899-626e-4385-b07c-95d655341a1f")
+		)
+		(pin "24"
+			(uuid "9c8d458c-0a8e-4583-8727-a19813de829f")
+		)
+		(pin "25"
+			(uuid "d1b1b159-4580-4f0e-9b48-90f1e90ad205")
+		)
+		(pin "26"
+			(uuid "e18b864d-2597-4e61-84d2-70f49cd74473")
+		)
+		(pin "27"
+			(uuid "e21adc3a-5a1f-4f4b-becf-e29a9fcbf604")
+		)
+		(pin "28"
+			(uuid "8e9ad55a-06e7-4937-a265-b896a50f8cff")
+		)
+		(pin "29"
+			(uuid "01199fb8-009b-4b4b-8f01-81a145477243")
+		)
+		(pin "30"
+			(uuid "65933897-16df-40a1-836a-ce22d5073570")
+		)
+		(pin "31"
+			(uuid "2d9fba26-286e-4379-942f-522a83231319")
+		)
+		(pin "32"
+			(uuid "0e361ead-b68d-4f87-8ae0-a22ad64b8416")
+		)
+		(instances
+			(project "RobotChassis"
+				(path "/ef0e8aa6-a1ca-417b-8cdc-b6998ad83e64"
+					(reference "U1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Local:JGB37-520_Motor_Encoder")
+		(at 317.5 152.4 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "ec63441c-d716-4084-822d-da882311e7eb")
+		(property "Reference" "M3"
+			(at 323.85 138.43 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "JGB37-520 RL"
+			(at 323.85 140.97 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 317.5 152.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 317.5 152.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 317.5 152.4 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "c019812d-eb14-4631-8a57-e28e28abeadf")
+		)
+		(pin "2"
+			(uuid "0af48bac-bf11-4db0-84de-0c699ede8a2d")
+		)
+		(pin "3"
+			(uuid "584963bd-aada-4e85-bf56-5b8c49131de7")
+		)
+		(pin "4"
+			(uuid "f95ce426-6117-43e2-82d2-f1ce6a0344d2")
+		)
+		(pin "5"
+			(uuid "543891fc-1ead-4f45-9aa4-37b1353d2a38")
+		)
+		(pin "6"
+			(uuid "2daddf0b-da9d-40ed-94e2-ace1b6576d4a")
+		)
+		(instances
+			(project "RobotChassis"
+				(path "/ef0e8aa6-a1ca-417b-8cdc-b6998ad83e64"
+					(reference "M3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+	(embedded_fonts no)
+)
