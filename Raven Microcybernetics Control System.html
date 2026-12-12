@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+    <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+        <title>FLATHEAD — Hand Control</title>
+        <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
+        <style>
+            *{box-sizing:border-box}body{margin:0;background:#050505;color:#f5f5f5;font-family:Arial,sans-serif;min-height:100vh}
+            main{width:min(1000px,94vw);margin:auto;padding:26px 0 40px}header{display:flex;justify-content:space-between;border-bottom:1px solid #292929;padding-bottom:18px}
+                h1{font-size:17px;letter-spacing:4px;font-weight:500;margin:0}#status{font-size:12px;color:#aaa;letter-spacing:1px}
+            .layout{display:grid;grid-template-columns:1.2fr .8fr;gap:20px;margin-top:22px}.panel{border:1px solid #292929;border-radius:9px;background:#0c0c0c;padding:16px}
+            h2{font-size:12px;letter-spacing:2px;font-weight:500;color:#aaa;margin:0 0 14px}.videoWrap{position:relative;background:#000;border-radius:7px;overflow:hidden;aspect-ratio:4/3}
+            video,canvas{position:absolute;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}canvas{pointer-events:none}
+            #overlay{position:absolute;left:12px;bottom:12px;background:#000b;padding:8px 10px;border-radius:5px;font-size:12px;color:#ddd}
+            .row{display:flex;gap:9px;margin-top:12px;flex-wrap:wrap}input{min-width:0;flex:1;background:#111;border:1px solid #444;border-radius:5px;padding:12px;color:white;font-size:14px}
+            button{background:#eee;color:#050505;border:1px solid #eee;border-radius:5px;padding:12px 16px;font-weight:600;cursor:pointer}button.secondary{background:#111;color:#eee;border-color:#555}button:disabled{opacity:.45}
+            .hands{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:16px 0}.finger{border:1px solid #383838;border-radius:6px;text-align:center;padding:11px 3px;color:#777;font-size:10px}
+            .dot{width:13px;height:13px;border:1px solid #666;border-radius:50%;margin:0 auto 8px}.finger.on{background:#f2f2f2;color:#000;border-color:#fff}.finger.on .dot{background:#000;border-color:#000}
+            #gesture{font-size:22px;letter-spacing:1px;margin:8px 0}#movement{font-size:12px;color:#aaa}.commandList{display:grid;gap:8px}
+            .command{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #242424;padding:9px 0;font-size:12px}.command span:last-child{color:#aaa;text-align:right}
+            .note,#startMsg{font-size:12px;color:#888;line-height:1.55;margin:14px 0 0}
+            @media(max-width:760px){.layout{grid-template-columns:1fr}main{padding-top:18px}}
+        </style>
+    </head>
+
+    <body>
+        <main>
+            <header>
+                <h1>FLATHEAD / HAND CONTROL</h1><div id="status">NOT CONNECTED</div>
+            </header>
+
+            <div class="layout">
+                <section class="panel">
+                    <h2>CAMERA FEED</h2>
+                    <div class="videoWrap">
+                        <video id="video" autoplay playsinline muted></video>
+                        <canvas id="canvas"></canvas>
+                        <div id="overlay">Camera idle</div>
+                    </div>
+
+                    <div class="row">
+                        <input id="ip" placeholder="ESP32 IP">
+                        <button id="connect">CONNECT</button>
+                    </div>
+
+                    <div class="row">
+                        <button id="start">START CAMERA</button>
+                        <button id="stop" class="secondary" disabled>STOP CAMERA</button>
+                    </div>
+
+                    <p id="startMsg">Enter the ESP32 IP shown in Serial Monitor, connect, then allow webcam access. Keep one hand visible with your palm facing the camera.</p>
+                </section>
+        
+                <section class="panel">
+                    <h2>LIVE FINGER DETECTION</h2>
+                    <div class="hands">
+                        <div class="finger" data-f="0"><div class="dot"></div>THUMB</div>
+                        <div class="finger" data-f="1"><div class="dot"></div>INDEX</div>
+                        <div class="finger" data-f="2"><div class="dot"></div>MIDDLE</div>
+                        <div class="finger" data-f="4"><div class="dot"></div>PINKY</div>
+                    </div>
+                    <div id="gesture">NO GESTURE</div><div id="movement">Robot command: STOP</div>
+
+                    <h2 style="margin-top:26px">COMMAND MENU</h2>
+                    <div class="commandList">
+                        <div class="command"><span>Index finger</span><span>FORWARD</span></div>
+                        <div class="command"><span>Index + middle</span><span>BACKWARD</span></div>
+                        <div class="command"><span>Thumb + index</span><span>STRAFE LEFT</span></div>
+                        <div class="command"><span>Pinky + index</span><span>STRAFE RIGHT</span></div>
+                        <div class="command"><span>Thumb only</span><span>SPIN LEFT</span></div>
+                        <div class="command"><span>Pinky only</span><span>SPIN RIGHT</span></div>
+                    </div>
+                </section>
+            </div>
+        </main>
+        
+        <script>
+        const video=document.getElementById('video'),canvas=document.getElementById('canvas'),ctx=canvas.getContext('2d');
+        const statusEl=document.getElementById('status'),overlay=document.getElementById('overlay'),gestureEl=document.getElementById('gesture'),movementEl=document.getElementById('movement');
+        let ws=null,stream=null,hands=null,cameraOn=false,candidate='',candidateFrames=0,activeCommand='F',lastSent='';
+        const names={
+            W:'FORWARD',
+            S:'BACKWARD',
+            Q:'SPIN LEFT',
+            E:'SPIN RIGHT',
+            A:'STRAFE LEFT',
+            D:'STRAFE RIGHT',
+            F:'STOP'
+        };
+        const patterns={
+            '0100':['W','INDEX FINGER'],
+            '0110':['S','INDEX + MIDDLE'],
+            '1100':['D','THUMB + INDEX'],
+            '0101':['A','PINKY + INDEX'],
+            '1000':['Q','THUMB ONLY'],
+            '0001':['E','PINKY ONLY']
+        };
+        function send(c){
+            if(ws&&ws.readyState===WebSocket.OPEN&&c!==lastSent){
+                ws.send(c);lastSent=c;
+            }
+        }
+        function stopNow(label='NO GESTURE'){
+            activeCommand='F';
+            candidate='';
+            candidateFrames=0;
+            send('F');
+            gestureEl.textContent=label;
+            movementEl.textContent='Robot command: STOP';
+            document.querySelectorAll('.finger').forEach(x=>x.classList.remove('on'));
+        }
+        function setFingerUI(bits){
+            const active=[bits[0],bits[1],bits[2],bits[4]];
+            document.querySelectorAll('.finger').forEach((el,i)=>el.classList.toggle('on',!!active[i]));
+        }
+        function dist(a,b){
+            return Math.hypot(a.x-b.x,a.y-b.y);
+        }
+        function classify(lm){
+            const bits=[dist(lm[4],lm[5])>dist(lm[3],lm[5])*1.18,lm[8].y<lm[6].y-.015,lm[12].y<lm[10].y-.015,lm[16].y<lm[14].y-.015,lm[20].y<lm[18].y-.015];
+            // Match only thumb, index, middle, and pinky. Ring-finger detection is ignored.
+            const key=[bits[0],bits[1],bits[2],bits[4]].map(v=>v?'1':'0').join('');
+            return {bits,key};
+        }
+        function handleResults(results){
+            canvas.width=video.videoWidth||640;canvas.height=video.videoHeight||480;ctx.clearRect(0,0,canvas.width,canvas.height);
+
+            if(!results.multiHandLandmarks||!results.multiHandLandmarks.length){
+                stopNow('HAND NOT DETECTED');overlay.textContent='No hand detected';
+                return;
+            }
+
+            const lm=results.multiHandLandmarks[0];
+            if(window.drawConnectors&&window.HAND_CONNECTIONS){
+                window.drawConnectors(ctx,lm,window.HAND_CONNECTIONS,{color:'#fff',lineWidth:2});
+                window.drawLandmarks(ctx,lm,{color:'#fff',lineWidth:1,radius:2});
+            }
+
+            const {bits,key}=classify(lm);setFingerUI(bits);overlay.textContent='Hand detected';
+            const match=patterns[key];
+            if(!match){
+                stopNow('NO ASSIGNED COMBINATION');
+                overlay.textContent='Hand detected — STOP';
+                return;
+            }
+    
+            if(candidate===key)candidateFrames++;
+            else{
+                candidate=key;
+                candidateFrames=1;
+            }
+
+            if(candidateFrames>=3){
+                const [cmd,label]=match;
+                activeCommand=cmd;send(cmd);
+                gestureEl.textContent=label;
+                movementEl.textContent='Robot command: '+names[cmd];
+            }
+            else{
+                activeCommand='F';
+                send('F');gestureEl.textContent='HOLDING…';
+                movementEl.textContent='Robot command: STOP';
+            }
+        }
+        
+        async function startCamera(){
+            try{
+                stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false});video.srcObject=stream;await video.play();
+                if(!window.Hands)throw new Error('Hand-tracking library failed to load. Check internet and reload.');
+  
+                hands=new Hands({locateFile:f=>`https://cdn.jsdelivr.net/npm/@mediapipe/hands/${f}`});
+                hands.setOptions({maxNumHands:1,modelComplexity:1,minDetectionConfidence:.65,minTrackingConfidence:.6});
+                hands.onResults(handleResults);
+  
+                cameraOn=true;document.getElementById('start').disabled=true;document.getElementById('stop').disabled=false;
+                statusEl.textContent=ws&&ws.readyState===1?'CAMERA ACTIVE / CONNECTED':'CAMERA ACTIVE / OFFLINE';
+  
+                async function frame(){
+                    if(!cameraOn)return;
+                    if(video.readyState>=2&&hands)await hands.send({image:video});
+                    if(cameraOn)requestAnimationFrame(frame);
+                }
+                requestAnimationFrame(frame);
+ 
+            }
+            catch(e){
+                stopCamera();
+                alert('Could not start camera: '+e.message);
+            }
+        }
+        
+        function stopCamera(){cameraOn=false;if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}video.srcObject=null;ctx.clearRect(0,0,canvas.width,canvas.height);document.getElementById('start').disabled=false;document.getElementById('stop').disabled=true;stopNow('CAMERA OFF');overlay.textContent='Camera idle';}
+        document.getElementById('connect').onclick=()=>{
+            const ip=document.getElementById('ip').value.trim();
+            if(!ip){
+                alert('Enter the ESP32 IP from Serial Monitor.');
+                return;
+            }
+            if(ws)ws.close();
+            lastSent='';
+            ws=new WebSocket('ws://'+ip+':81/');
+            statusEl.textContent='CONNECTING…';
+            ws.onopen=()=>{
+                statusEl.textContent=cameraOn?'CAMERA ACTIVE / CONNECTED':'CONNECTED';
+                send('F');
+            };
+            ws.onclose=()=>{
+                statusEl.textContent='DISCONNECTED';
+                stopNow('ESP32 DISCONNECTED');
+            };
+            ws.onerror=()=>{
+                statusEl.textContent='CONNECTION ERROR';
+                stopNow('CONNECTION ERROR');
+            };
+        };
+        
+        document.getElementById('start').onclick=startCamera;
+        document.getElementById('stop').onclick=stopCamera;
+        window.addEventListener('blur',()=>stopNow('WINDOW UNFOCUSED'));
+        document.addEventListener('visibilitychange',()=>{if(document.hidden)stopNow('PAGE HIDDEN');});
+        window.addEventListener('beforeunload',()=>{send('F');stopCamera();});
+        setInterval(()=>{if(!cameraOn){if(activeCommand!=='F')stopNow('CAMERA OFF');return;}if(ws&&ws.readyState===WebSocket.OPEN)ws.send(activeCommand);},100);
+        </script>
+    </body>
+</html>
